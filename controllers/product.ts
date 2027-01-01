@@ -12,10 +12,6 @@ cloudinary.config({
   api_secret: String(process.env.CLOUDINARY_API_SECRET),
 });
 
-// ===============================
-// GET ALL PRODUCTS
-// ===============================
-
 const getProducts = async (req: Request, res: Response) => {
   try {
     let limit = 25;
@@ -125,10 +121,6 @@ const getProducts = async (req: Request, res: Response) => {
   }
 };
 
-// ===============================
-// GET MY PRODUCTS
-// ===============================
-
 const getMyProducts = async (req: Request, res: Response) => {
   try {
     const products = await Product.findAll({
@@ -176,10 +168,6 @@ const getMyProducts = async (req: Request, res: Response) => {
   }
 };
 
-// ===============================
-// GET SINGLE PRODUCT
-// ===============================
-
 const getProduct = async (req: Request, res: Response) => {
   try {
     const product = await Product.findByPk(
@@ -226,8 +214,6 @@ const getProduct = async (req: Request, res: Response) => {
   }
 };
 
-
-
 const storeProduct = async (req: Request, res: Response) => {
   try {
     if (!req.user.isSeller) {
@@ -253,11 +239,9 @@ const storeProduct = async (req: Request, res: Response) => {
       categoryId,
     });
 
-    // Get uploaded files from multer
     const files =
       (req.files as Express.Multer.File[]) || [];
 
-    // Upload images to Cloudinary
     for (const file of files) {
       const uploadResult: any = await new Promise(
         (resolve, reject) => {
@@ -300,7 +284,6 @@ const storeProduct = async (req: Request, res: Response) => {
       },
     );
 
-
     const productData: any =
       createdProduct?.toJSON();
 
@@ -325,7 +308,6 @@ const storeProduct = async (req: Request, res: Response) => {
     });
   }
 };
-
 
 const updateProduct = async (req: Request, res: Response) => {
   try {
@@ -367,8 +349,6 @@ const updateProduct = async (req: Request, res: Response) => {
   }
 };
 
-
-
 const deleteProduct = async (
   req: Request,
   res: Response,
@@ -389,14 +369,12 @@ const deleteProduct = async (
       });
     }
 
-
     await ProductImage.destroy({
       where: {
         productId: productId,
       },
     });
 
-  
     await product.destroy();
 
     res.send({

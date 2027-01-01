@@ -1,20 +1,27 @@
-import jwt from "jsonwebtoken"
-import { Request, Response, NextFunction } from "express"
+import jwt from "jsonwebtoken";
+import { Request, Response, NextFunction } from "express";
 
+const checkAuthentication = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  console.log("🚨 checkAuthentication called");
 
-const checkAuthentication = (req: Request, res: Response, next: NextFunction) => {
-  let token = req.headers.authorization?.replace("Bearer ", "") || ""; //undeinfed / null
+  let token = req.headers.authorization?.replace("Bearer ", "") || "";
+  console.log("🔑 token length:", token.length);
 
   try {
     var user = jwt.verify(token, process.env.JWT_SECRET || "");
-    // @ts-ignore
+    console.log("✅ Decoded user:", user);
+
     req.user = user;
     next();
   } catch (err) {
+    console.log("❌ Auth failed:", err);
 
-    let message = ""
-    let stack = ""
-
+    let message = "";
+    let stack = "";
     if (err instanceof Error) {
       message = err.message;
       stack = err.stack || "";
@@ -28,5 +35,4 @@ const checkAuthentication = (req: Request, res: Response, next: NextFunction) =>
   }
 };
 
-// module.exports = checkAuthentication;
-export default checkAuthentication
+export default checkAuthentication;

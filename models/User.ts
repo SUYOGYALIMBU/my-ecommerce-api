@@ -5,11 +5,7 @@ import sequelize from "../connections/database";
 const User = sequelize.define(
   "User",
   {
-    // id will be automatically created by sequalize.
-    // id: {
-    //   type: DataTypes.INTEGER,
-    //   primaryKey: true,
-    // },
+
     firstName: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -45,15 +41,7 @@ const User = sequelize.define(
       type: DataTypes.STRING,
       allowNull: true,
     },
-    // testField: {
-    //   allowNull: false,
-    //   type: DataTypes.STRING,
-    // },
-    // role: {
-    //   type: DataTypes.STRING,
-    //   defaultValue: "buyer",
-    //   values: ["buyer", "seller", "admin"],
-    // },
+
   },
   {
     tableName: "users",

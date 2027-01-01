@@ -1,0 +1,1 @@
+Get-ChildItem -Recurse -Path middlewares | Select FullName

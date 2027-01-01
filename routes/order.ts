@@ -18,5 +18,5 @@ OrderRouter.get("/verification", verifyOrder);
 OrderRouter.put("/:id", checkAuthentication, updateOrder);
 OrderRouter.delete("/:id", checkAuthentication, deleteOrder);
 
-// module.exports = OrderRouter;
+
 export default OrderRouter;

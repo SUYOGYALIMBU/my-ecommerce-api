@@ -1,10 +1,9 @@
-// model associations
+
 
 import Cart from "./Cart";
 import User from "./User";
 
-// const User = require("./User");
-// const Cart = require("./Cart");
+
 import Product from "./Product";
 import Category from "./Category";
 import ProductImage from "./ProductImage";
@@ -46,5 +45,3 @@ Category.hasMany(Product, {
 
 console.log("binded");
 
-// User.hasMany(Product)
-// Product.belongsTo(User)

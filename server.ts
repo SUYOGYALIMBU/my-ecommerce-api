@@ -1,10 +1,10 @@
-
+// console.log("🐤 CANARY - FRESH SERVER.TS v2");  
 import "dotenv/config";
 import cors from "cors";
 import express, { Request, Response, NextFunction } from "express";
 
 import "./models/index.js";
-
+import chatbotRouter from "./routes/chatbot";
 import sequelize from "./connections/database";
 
 import authRoutes from "./routes/auth";
@@ -12,6 +12,8 @@ import cartRoutes from "./routes/cart";
 import categoryRoutes from "./routes/category";
 import productRoutes from "./routes/product";
 import OrderRoutes from "./routes/order";
+import recommendationsRouter from "./routes/recommendation";
+import adminRouter from "./routes/admin";
 
 const app = express();
 const port = 4000;
@@ -23,6 +25,9 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/uploads", express.static("uploads"));
+app.use("/api/recommendations", recommendationsRouter);
+app.use("/api/chatbot", chatbotRouter);
+app.use("/api/admin", adminRouter);
 
 const middleware1 = (
   _req: Request,
@@ -56,7 +61,7 @@ const checkDbConnection = async () => {
   try {
     await sequelize.authenticate();
 
-    await sequelize.sync({ alter: true });
+await sequelize.sync({ alter: false });
 
     console.log("DB Connection has been established successfully.");
   } catch (error) {

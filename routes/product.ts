@@ -14,32 +14,15 @@ import {
 
 import checkAuthentication from "../middlewares/checkAuthentication";
 
-// const checkAdmin = require("../middlewares/checkAdmin");
 import checkAdmin from "../middlewares/checkAdmin";
 
 import Product from "../models/Product";
 
-// const Product = require("../models/Product");
-
 const router = express.Router();
-
-// const storage = multer.diskStorage({
-//   destination: function (req, file, cb) {
-//     cb(null, 'uploads')
-//   },
-//   filename: function (req, file, cb) {
-//     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9) + path.extname(file.originalname)
-//     cb(null, file.fieldname + '-' + uniqueSuffix)
-//   }
-// })
 
 const storage = multer.memoryStorage();
 
 const upload = multer({ storage: storage });
-
-// ===============================
-// GET MY PRODUCTS
-// ===============================
 
 router.get(
   "/api/products/mine",
@@ -47,21 +30,9 @@ router.get(
   getMyProducts,
 );
 
-// ===============================
-// GET SINGLE PRODUCT
-// ===============================
-
 router.get("/api/products/:id", getProduct);
 
-// ===============================
-// GET ALL PRODUCTS
-// ===============================
-
 router.get("/api/products", getProducts);
-
-// ===============================
-// CREATE PRODUCT
-// ===============================
 
 router.post(
   "/api/products",
@@ -70,29 +41,17 @@ router.post(
   storeProduct,
 );
 
-// ===============================
-// UPDATE PRODUCT
-// ===============================
-
 router.put(
   "/api/products/:id",
   checkAuthentication,
   updateProduct,
 );
 
-// ===============================
-// DELETE PRODUCT
-// ===============================
-
 router.delete(
   "/api/products/:id",
   checkAuthentication,
   deleteProduct,
 );
-
-// ===============================
-// VERIFY PRODUCT
-// ===============================
 
 router.patch(
   "/api/products/verify/:id",

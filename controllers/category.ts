@@ -43,7 +43,7 @@ const storeCategory = async (req: Request, res: Response) => {
 const updateCategory = async (req: Request, res: Response) => {
   res.send("categories updated");
   return;
-  // zoi validation
+
   console.log(req.params.id);
 
   const cart = await Category.update(
@@ -73,7 +73,6 @@ const deleteCategory = async (req: Request, res: Response) => {
   res.send("cart deleted");
 };
 
-// named export
 export {
   getCategories,
   storeCategory,

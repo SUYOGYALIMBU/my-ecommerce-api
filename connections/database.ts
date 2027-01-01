@@ -14,5 +14,5 @@ const sequelize = new Sequelize(connectionString, {
   } : {}
 });
 
-// module.exports = sequelize
+
 export default sequelize;

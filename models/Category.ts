@@ -10,7 +10,7 @@ const Category = sequelize.define(
       allowNull: false,
     },
     parentCategoryId: {
-      // parent_category_id
+  
       type: DataTypes.INTEGER,
       allowNull: true,
     },
